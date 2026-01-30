@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grandpa GO</title>
+
+  <!-- CSS / Tailwind / Leaflet 等 link 照原本保留 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss/dist/tailwind.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body class="bg-gray-100">
+<script src="./app.js"></script>
+
+  <!-- 登入頁 -->
+  <div id="login-page" class="min-h-screen flex flex-col items-center justify-center p-6">
+    <h1 class="text-4xl font-bold mb-6">Grandpa GO</h1>
+
+    <input
+      id="login-username"
+      type="text"
+      placeholder="使用者名稱"
+      class="mb-4 p-4 w-full max-w-sm text-xl rounded-xl border"
+    />
+
+    <input
+      id="login-password"
+      type="password"
+      placeholder="密碼"
+      class="mb-6 p-4 w-full max-w-sm text-xl rounded-xl border"
+    />
+
+    <button
+      class="w-full max-w-sm p-4 text-xl bg-blue-500 text-white rounded-xl"
+      onclick="handleLogin()">
+      登入
+    </button>
+  </div>
+
+  <!-- 主畫面 -->
+  <div id="main-page" class="hidden min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-6">
+      <h2 class="text-2xl">
+        歡迎 <span id="user-name">用戶</span>
+      </h2>
+    </header>
+
+    <!-- 主選單 -->
+    <main class="flex-1 p-6 grid grid-cols-2 gap-4">
+
+      <button class="bg-white p-6 rounded-2xl shadow text-xl"
+              onclick="showPage('health')">
+        ❤️ 健康管理
+      </button>
+
+      <button class="bg-white p-6 rounded-2xl shadow text-xl"
+              onclick="showPage('game')">
+        🧠 記憶遊戲
+      </button>
+
+      <button class="bg-white p-6 rounded-2xl shadow text-xl"
+              onclick="showPage('map')">
+        🗺️ 公園地圖
+      </button>
+
+      <button class="bg-white p-6 rounded-2xl shadow text-xl"
+              onclick="showPage('reward')">
+        🎁 獎勵商店
+      </button>
+
+    </main>
+  </div>
+
+  <!-- 健康頁 -->
+  <div id="health-page" class="hidden p-6">
+    <!-- 原本內容照留 -->
+  </div>
+
+  <!-- 遊戲頁 -->
+  <div id="game-page" class="hidden p-6">
+    <!-- 原本內容照留 -->
+  </div>
+
+  <!-- 地圖頁 -->
+  <div id="map-page" class="hidden p-6">
+    <div id="map" class="h-96 rounded-xl"></div>
+  </div>
+
+  <!-- 獎勵頁 -->
+  <div id="reward-page" class="hidden p-6">
+    <!-- 原本內容照留 -->
+  </div>
+
+  <!-- ❌ 這裡「沒有」任何 <script> -->
+
+</body>
+</html>
